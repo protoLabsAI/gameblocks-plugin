@@ -2,7 +2,7 @@
 # Keep `version` in lockstep with pyproject.toml (tests/test_manifest.py enforces it).
 id: gameblocks
 name: GameBlocks
-version: 0.2.0
+version: 0.2.1
 description: >-
   Browser-3D-game building blocks for the agent, vendored from xt4d/GameBlocks: 74
   self-contained three.js modules (coordinate frames, motion controllers, camera rigs,
@@ -19,6 +19,12 @@ config:
   export_enabled: true
 settings:
   - { key: export_enabled, label: "Allow module export", type: bool, description: "Let the agent copy vendored modules into project directories (gameblocks_export_modules). Reading blocks and serving them to game artifacts stays available either way." }
+
+# Game artifacts run in a sandbox that can't send a token, so their imports need these
+# readable without one. Static, vendored source only; `blocks.resolve` limits the paths.
+public_paths:
+  - /plugins/gameblocks/modules/
+  - /plugins/gameblocks/summary.md
 
 # Declarative transparency: the SERVER makes no outbound calls (blocks are vendored).
 # Game pages reference pinned cdn.jsdelivr.net URLs for three.js / Rapier3D in the
