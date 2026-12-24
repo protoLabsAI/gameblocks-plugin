@@ -16,6 +16,11 @@ with the artifact version chain giving update/rollback iteration for free. The p
 is soft (by tool name, never a cross-plugin import); without the artifact plugin,
 project mode still works.
 
+> **Artifact mode needs a host with no auth token.** With a token set, the host
+> answers the module server with `401`, and the artifact sandbox cannot send a
+> token, so a game cannot import blocks. Project mode (copying blocks with
+> `gameblocks_export_modules`) does not use the module server.
+
 ## What it contributes
 
 | Contribution | What it does |
@@ -25,13 +30,17 @@ project mode still works.
 | `gameblocks_game_template` (tool) | A complete, working starter HTML shell (import map, renderer, resize, focus-fixing start overlay, input, clamped-dt loop) with two marked replace-me sections — the agent never writes the boilerplate by hand. |
 | `gameblocks_export_modules` (tool) | Copies blocks into a real project dir, preserving relative layout (project mode). Gate it off with `export_enabled: false`. |
 | `gameblocks` (skill) | The compose-don't-derive workflow: WorldBasis as coordinate truth, artifact mode (with the runtime import-map preamble), project mode, controller↔camera pairings. |
-| Module server (public router) | `GET /plugins/gameblocks/modules/<path>` + `/summary.md`, served with `Access-Control-Allow-Origin: *` so the opaque-origin artifact sandbox can import blocks over HTTP. Strictly allowlisted to the vendored tree. |
+| Module server | `GET /plugins/gameblocks/modules/<path>` + `/summary.md`, served with `Access-Control-Allow-Origin: *` so the opaque-origin artifact sandbox can import blocks over HTTP (on a host with no auth token). Strictly allowlisted to the vendored tree. |
 
 ## Install
 
+From a protoAgent checkout:
+
 ```
-plugin install https://github.com/protoLabsAI/gameblocks-plugin
+python -m server plugin install https://github.com/protoLabsAI/gameblocks-plugin
 ```
+
+Or in the console: Settings → Plugins.
 
 Ships `enabled: false` — enable it in Settings ▸ Plugins (install ≠ enable ≠ trust).
 
